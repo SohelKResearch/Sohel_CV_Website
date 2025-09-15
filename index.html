@@ -11,26 +11,61 @@
       padding: 0;
       line-height: 1.6;
       scroll-behavior: smooth;
-      background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
       color: #2c3e50;
+      background-color: #f4f7f6;
     }
     header {
-      background: linear-gradient(135deg, #37474f, #263238);
+      position: relative;
+      background: url('1699689425309.jpeg') no-repeat center center/cover;
       color: white;
-      padding: 3rem 1rem;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
     }
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      z-index: 1;
+    }
+    header img, header h1, header p, header div {
+      position: relative;
+      z-index: 2;
+    }
     header img {
-      width: 170px;
-      height: 170px;
+      width: 160px;
+      height: 160px;
       border-radius: 50%;
-      border: 5px solid #fff;
+      border: 4px solid #fff;
       margin-bottom: 1rem;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
       object-fit: cover;
     }
-    header h1 { margin: 0; font-size: 2.8rem; }
-    header p { font-size: 1.2rem; }
+    header h1 {
+      margin: 0;
+      font-size: 2.8rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    header div a {
+      color: #80cbc4;
+      margin: 0 0.5rem;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    header div a:hover {
+      color: #ffffff;
+    }
     nav {
       background: #263238;
       display: flex;
@@ -46,16 +81,18 @@
       text-decoration: none;
       transition: background 0.3s, color 0.3s;
     }
-    nav a:hover { background: #80cbc4; color: #263238; }
+    nav a:hover {
+      background: #80cbc4;
+      color: #263238;
+    }
     section {
       padding: 3rem 1rem;
       max-width: 1000px;
       margin: auto;
-      animation: fadeIn 1s ease-in;
     }
-    h2 { 
-      color: #00695c; 
-      margin-bottom: 1.2rem; 
+    h2 {
+      color: #00695c;
+      margin-bottom: 1.2rem;
       border-bottom: 3px solid #80cbc4;
       display: inline-block;
       padding-bottom: 0.3rem;
@@ -79,11 +116,11 @@
       padding: 1.5rem;
       margin-top: 2rem;
     }
-    footer p { margin: 0; }
-    a { color: #00695c; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    footer p {
+      margin: 0;
+    }
+    a {
+      color: #00695c;
     }
   </style>
 </head>
@@ -92,14 +129,15 @@
     <img src="1699689425309.jpeg" alt="Sohel Aman Khan">
     <h1>Sohel Aman Khan</h1>
     <p>PhD Scholar | Computer Science & Engineering | IIIT-Delhi</p>
-    <p>
+    <div>
       <a href="mailto:sohelk@iiitd.ac.in">Email</a> |
       <a href="https://www.linkedin.com/in/sohel-aman-khan-04b718194/" target="_blank">LinkedIn</a> |
       <a href="https://sites.google.com/iiitd.ac.in/sohelamankhan/about" target="_blank">Website</a>
-    </p>
+    </div>
   </header>
 
   <nav>
+    <a href="#about">About</a>
     <a href="#education">Education</a>
     <a href="#experience">Experience</a>
     <a href="#research">Research</a>
@@ -107,6 +145,16 @@
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>I am <strong>Sohel Aman Khan</strong>, a PhD scholar in <strong>Computer Science and Engineering</strong> at <strong>IIIT-Delhi</strong>, working under the supervision of <strong>Dr. Supratim Shit</strong> and <strong>Dr. Raghava Mutharaju</strong>.</p>
+      <p>My research focuses on <strong>Knowledge Graphs (KGs)</strong> and <strong>Coresets</strong>, with an emphasis on <strong>efficient KG summarization</strong> to enable scalable reasoning, query processing, and downstream applications. I am passionate about building methods that reduce complexity while preserving essential semantic knowledge, making KGs more practical for real-world use.</p>
+      <p>Beyond research, I have hands-on experience in <strong>Machine Learning, Deep Learning, and Natural Language Processing</strong>, applying these techniques to diverse challenges such as OCR, harmful content detection, and multi-object tracking.</p>
+      <p>I am driven by a vision to make intelligent systems more <strong>efficient, interpretable, and impactful</strong>.</p>
+    </div>
+  </section>
 
   <section id="education">
     <h2>Education</h2>
@@ -135,10 +183,12 @@
     <div class="card">
       <h3>Research Intern - IIIT Hyderabad</h3>
       <p>Feb 2023 – Jun 2023 | Worked on Indic OCR models, automated OCR testing pipeline.</p>
+      <p><strong>Mentor:</strong> Dr. C.V. Jawahar</p>
     </div>
     <div class="card">
       <h3>Research Intern - IIT Patna</h3>
       <p>Oct 2022 – Jan 2023 | Developed ML models to detect harmful content in multimedia data.</p>
+      <p><strong>Mentor:</strong> Dr. Sriparna Saha</p>
     </div>
   </section>
 
